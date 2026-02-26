@@ -1,0 +1,13 @@
+web/node_modules
+api/node_modules
+web/.next
+api/dist
+api/node_modules
+api/.env
+api/package-lock.json
+api/package.json
+api/tsconfig.json
+api/tsconfig.app.json
+api/tsconfig.spec.json
+api/tsconfig.seed.json
+api/tsconfig.json

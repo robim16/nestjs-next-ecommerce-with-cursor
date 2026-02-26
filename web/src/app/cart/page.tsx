@@ -1,0 +1,12 @@
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { CartContent } from "./CartContent";
+
+export default function CartPage() {
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <h1 className="text-3xl font-bold mb-6">Carrito</h1>
+      <CartContent />
+    </div>
+  );
+}
