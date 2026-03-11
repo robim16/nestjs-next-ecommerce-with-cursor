@@ -32,6 +32,7 @@ const baseQuery = fetchBaseQuery({
   },
 });
 
+//esta funcion es para agregar la session id al url si no hay token
 const baseQueryWithCartSession: BaseQueryFn<
   string | FetchArgs,
   unknown,
@@ -44,15 +45,15 @@ const baseQueryWithCartSession: BaseQueryFn<
     const appendSession = (url: string) => {
       if (url.includes("/cart") || url.includes("cart/items")) {
         const sep = url.includes("?") ? "&" : "?";
-        return `${url}${sep}sessionId=${encodeURIComponent(sessionId)}`;
+        return `${url}${sep}sessionId=${encodeURIComponent(sessionId)}`;//si la url es /cart o /cart/items se agrega la session id al url
       }
       return url;
     };
     if (typeof args === "string") {
-      modifiedArgs = appendSession(args);
+      modifiedArgs = appendSession(args);//se agrega la session id al url si no hay token
     } else if (args && typeof args === "object" && "url" in args) {
       const url = String((args as FetchArgs).url);
-      modifiedArgs = { ...args, url: appendSession(url) } as FetchArgs;
+      modifiedArgs = { ...args, url: appendSession(url) } as FetchArgs;//modifiedArgs es el args con la session id al url si no hay token
     }
   }
   return baseQuery(modifiedArgs, api, extraOptions);

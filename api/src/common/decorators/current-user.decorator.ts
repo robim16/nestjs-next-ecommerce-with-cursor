@@ -8,13 +8,13 @@ export type JwtPayload = {
 
 export const CurrentUser = createParamDecorator(
   (data: keyof User | undefined, ctx: ExecutionContext): User | JwtPayload | string => {
-    const request = ctx.switchToHttp().getRequest();
-    const user = request.user;
+    const request = ctx.switchToHttp().getRequest();//obtenemos el request del contexto
+    const user = request.user; //obtenemos el usuario del request
 
-    if (data) {
+    if (data) { //si se proporciona un dato, retornamos el dato del usuario
       return user?.[data];
     }
 
-    return user;
+    return user;//el usuario se encuentra en el request.user
   },
 );

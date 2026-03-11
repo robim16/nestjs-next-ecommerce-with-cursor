@@ -24,6 +24,7 @@ export class UsersService {
         id: true,
         email: true,
         name: true,
+        lastName: true,
         phone: true,
         role: true,
         avatar: true,

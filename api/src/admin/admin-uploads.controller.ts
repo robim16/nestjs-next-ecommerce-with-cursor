@@ -52,6 +52,8 @@ export class AdminUploadsController {
 
     const urls = uploads.map((u) => u.secure_url);
     return { urls };
+    //al momento de crear un producto, se debe subir las imagenes al cloudinary y obtener las urls. Las urls
+    //se deben guardar en el campo images del producto.
   }
 }
 

@@ -159,8 +159,8 @@ export class AdminService {
       if (!byMonth[monthKey]) {
         byMonth[monthKey] = { orders: 0, revenue: 0 };
       }
-      byMonth[monthKey].orders += 1;
-      byMonth[monthKey].revenue += orderTotal;
+      byMonth[monthKey].orders += 1;//add 1 to the orders count for the month
+      byMonth[monthKey].revenue += orderTotal;//add the order total to the revenue for the month
 
       for (const item of order.items) {
         const key = item.productId;
@@ -172,8 +172,8 @@ export class AdminService {
             revenue: 0,
           };
         }
-        byProduct[key].quantity += item.quantity;
-        byProduct[key].revenue += lineRevenue;
+        byProduct[key].quantity += item.quantity;//add the item quantity to the quantity for the product
+        byProduct[key].revenue += lineRevenue;//add the line revenue to the revenue for the product
       }
 
       if (order.user) {

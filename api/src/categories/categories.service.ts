@@ -12,7 +12,7 @@ export class CategoriesService {
             some: {},
           },
         }
-      : {};
+      : {};//si es popular, se filtran las categorias que tienen productos
 
     return this.prisma.category.findMany({
       where,

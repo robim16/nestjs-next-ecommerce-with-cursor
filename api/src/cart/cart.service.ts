@@ -4,34 +4,34 @@ import { AddToCartDto } from './dto/add-to-cart.dto';
 
 @Injectable()
 export class CartService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private prisma: PrismaService) { }
 
   private async getOrCreateCart(userId?: string, sessionId?: string) {
     if (userId) {
       let cart = await this.prisma.cart.findUnique({
         where: { userId },
         include: {
-        items: {
-          include: {
-            product: {
-              select: { id: true, name: true, slug: true, price: true, images: true },
+          items: {
+            include: {
+              product: {
+                select: { id: true, name: true, slug: true, price: true, images: true },
+              },
             },
           },
         },
-      },
       });
       if (!cart) {
         cart = await this.prisma.cart.create({
           data: { userId },
           include: {
-        items: {
-          include: {
-            product: {
-              select: { id: true, name: true, slug: true, price: true, images: true },
+            items: {
+              include: {
+                product: {
+                  select: { id: true, name: true, slug: true, price: true, images: true },
+                },
+              },
             },
           },
-        },
-      },
         });
       }
       return cart;
@@ -40,27 +40,27 @@ export class CartService {
       let cart = await this.prisma.cart.findUnique({
         where: { sessionId },
         include: {
-        items: {
-          include: {
-            product: {
-              select: { id: true, name: true, slug: true, price: true, images: true },
+          items: {
+            include: {
+              product: {
+                select: { id: true, name: true, slug: true, price: true, images: true },
+              },
             },
           },
         },
-      },
       });
       if (!cart) {
         cart = await this.prisma.cart.create({
           data: { sessionId },
           include: {
-        items: {
-          include: {
-            product: {
-              select: { id: true, name: true, slug: true, price: true, images: true },
+            items: {
+              include: {
+                product: {
+                  select: { id: true, name: true, slug: true, price: true, images: true },
+                },
+              },
             },
           },
-        },
-      },
         });
       }
       return cart;

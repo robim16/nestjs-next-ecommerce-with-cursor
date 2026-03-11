@@ -472,6 +472,13 @@ model OrderItem {
 Si quieres, el siguiente paso puede ser generar los archivos de UI (layout + Home + ProductCard + Login/Register) con código listo para copiar y pegar.
 
 
+
+## Usuario admin (seed)
+
+- **Email:** admin@technova.com  
+- **Password:** admin123
+
+
 ## fixes
 1. El controlador de producto (api) no expone los endpoints para todos los metodos del product service (por ejemplo el create)
 
@@ -492,3 +499,20 @@ Si quieres, el siguiente paso puede ser generar los archivos de UI (layout + Hom
 9. Falta la opcion para que el admin ingrese inventarios de productos
 
 10. El botón cerrar sesión debe ser un ícono, como los demás(admin, carrito) y no debe mostrarse cuando el usuario no está autenticado
+
+11. Se mostrar los mensajes de validación en los campos de los formularios
+
+12. Poner un ícono en el logout en vez del texto "cerrar sesión" 
+
+13. Usar zod para validaciones de formularios en el frontend
+
+14. En el login y registro se debe poder mostrar el password
+
+15. Por cada informe debe crearse una pagina y un directorio. Ejemplo: reports/ventas, report/stocks etc, debe tener filtros y debe poderse exportar al menos en excel; se sugiere usar TanStack Table o datatables
+
+16. Debe haber un informe de inventarios
+
+17. Debe haber una página para manejar los stocks sin editar los demas campos del producto
+
+18. Se debe mostrar las imagenes del producto al editar y al seleccionar imágenes para cargarlas
+

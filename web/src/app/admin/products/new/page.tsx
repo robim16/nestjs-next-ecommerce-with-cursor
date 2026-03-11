@@ -22,6 +22,7 @@ export default function NewProductPage() {
     categoryId: "",
   });
   const [imageFiles, setImageFiles] = useState<FileList | null>(null);
+  const [previewUrls, setPreviewUrls] = useState<string[]>([]);
 
   function slugify(s: string) {
     return s
@@ -32,6 +33,16 @@ export default function NewProductPage() {
 
   function handleNameChange(name: string) {
     setForm((f) => ({ ...f, name, slug: slugify(name) }));
+  }
+
+  function handleImagesChange(files: FileList | null) {
+    setImageFiles(files);
+    if (!files || files.length === 0) {
+      setPreviewUrls([]);
+      return;
+    }
+    const urls = Array.from(files).map((file) => URL.createObjectURL(file));
+    setPreviewUrls(urls);
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -63,22 +74,24 @@ export default function NewProductPage() {
         ← Volver a productos
       </Link>
       <h1 className="text-2xl font-bold mb-6">Nuevo producto</h1>
-      <form onSubmit={handleSubmit} className="space-y-4 max-w-md">
-        <div>
-          <label className="block text-sm font-medium mb-1">Nombre *</label>
-          <Input
-            value={form.name}
-            onChange={(e) => handleNameChange(e.target.value)}
-            required
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium mb-1">Slug *</label>
-          <Input
-            value={form.slug}
-            onChange={(e) => setForm((f) => ({ ...f, slug: e.target.value }))}
-            required
-          />
+      <form onSubmit={handleSubmit} className="space-y-4 max-w-xl">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label className="block text-sm font-medium mb-1">Nombre *</label>
+            <Input
+              value={form.name}
+              onChange={(e) => handleNameChange(e.target.value)}
+              required
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">Slug *</label>
+            <Input
+              value={form.slug}
+              onChange={(e) => setForm((f) => ({ ...f, slug: e.target.value }))}
+              required
+            />
+          </div>
         </div>
         <div>
           <label className="block text-sm font-medium mb-1">Descripción</label>
@@ -88,16 +101,39 @@ export default function NewProductPage() {
             className="w-full border rounded-md p-2 min-h-[80px]"
           />
         </div>
-        <div>
-          <label className="block text-sm font-medium mb-1">Imágenes</label>
-          <input
-            type="file"
-            accept="image/*"
-            multiple
-            onChange={(e) => setImageFiles(e.target.files)}
-            className="block w-full text-sm text-neutral-700 file:mr-3 file:py-2 file:px-4 file:rounded-md file:border-0 file:bg-neutral-100 file:text-neutral-700 hover:file:bg-neutral-200"
-          />
-          <p className="mt-1 text-xs text-neutral-500">Puedes seleccionar varias imágenes a la vez.</p>
+        <div className="grid md:grid-cols-[2fr,3fr] gap-6 items-start">
+          <div>
+            <label className="block text-sm font-medium mb-1">Imágenes</label>
+            <input
+              type="file"
+              accept="image/*"
+              multiple
+              onChange={(e) => handleImagesChange(e.target.files)}
+              className="block w-full text-sm text-neutral-700 file:mr-3 file:py-2 file:px-4 file:rounded-md file:border-0 file:bg-neutral-100 file:text-neutral-700 hover:file:bg-neutral-200"
+            />
+            <p className="mt-1 text-xs text-neutral-500">
+              Puedes seleccionar varias imágenes a la vez.
+            </p>
+          </div>
+          {previewUrls.length > 0 && (
+            <div>
+              <p className="text-sm font-medium mb-2">Previsualización</p>
+              <div className="grid grid-cols-3 gap-2">
+                {previewUrls.map((url) => (
+                  <div
+                    key={url}
+                    className="relative aspect-square rounded-md overflow-hidden bg-neutral-100"
+                  >
+                    <img
+                      src={url}
+                      alt="Imagen de producto"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
